@@ -24,3 +24,6 @@ flows:
 # Logs in once per side; every flow starts logged in unless it opts out.
 auth:
   setup: perf/login.setup.ts
+# A blocking regression (LCP, CLS, a new uncaught exception, N+1 queries) fails
+# the `pairrun` status, which main requires.
+blocking: on
