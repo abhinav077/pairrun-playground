@@ -28,4 +28,4 @@ jobs:
           # pairrun looks for the merge base.
           fetch-depth: 0
           persist-credentials: false
-      - uses: abhinav077/pairrun@m10-action
+      - uses: abhinav077/pairrun@main
