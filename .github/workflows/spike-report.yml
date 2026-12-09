@@ -1,0 +1,51 @@
+# Spike (pairrun M10): the workflow_run side, with a write token.
+name: spike report
+on:
+  workflow_run:
+    workflows: [spike measure]
+    types: [completed]
+permissions:
+  actions: read
+  statuses: write
+  pull-requests: read
+jobs:
+  report:
+    runs-on: ubuntu-latest
+    steps:
+      - name: What the event says, and finding the PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+          ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+          EVENT_PRS: ${{ toJSON(github.event.workflow_run.pull_requests) }}
+        run: |
+          echo "conclusion=$CONCLUSION run=$RUN_ID attempt=$ATTEMPT head=$HEAD_SHA branch=$HEAD_BRANCH repo=$HEAD_REPO"
+          echo "event pull_requests: $EVENT_PRS"
+          echo "--- commits/{sha}/pulls"
+          gh api "repos/$REPO/commits/$HEAD_SHA/pulls" --jq '[.[] | {number, state, head: .head.sha}]' || true
+          echo "--- pulls?head=owner:branch"
+          gh api "repos/$REPO/pulls?state=open&head=$HEAD_OWNER:$HEAD_BRANCH" --jq '[.[] | {number, head: .head.sha}]' || true
+          echo "--- search by sha"
+          gh api -X GET search/issues -f q="repo:$REPO is:pr $HEAD_SHA" --jq '[.items[] | .number]' || true
+      - name: Download the artifact
+        if: github.event.workflow_run.conclusion == 'success'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id }}
+        run: |
+          gh run download "$RUN_ID" --repo "$GITHUB_REPOSITORY" --name pairrun-result --dir "$RUNNER_TEMP/result"
+          cat "$RUNNER_TEMP/result/result.json"
+      - name: Set the status
+        env:
+          GH_TOKEN: ${{ github.token }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$HEAD_SHA" -f state=success -f context=pairrun \
+            -f description="spike: measure run $CONCLUSION" --jq '.state'

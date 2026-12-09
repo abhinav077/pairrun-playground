@@ -1,0 +1,39 @@
+# Spike (pairrun M10): what a pull_request workflow can see and do.
+name: spike measure
+on:
+  pull_request:
+permissions:
+  contents: read
+concurrency:
+  group: spike-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: What the event says
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          HEAD_REPO: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          echo "PR $PR_NUMBER, head $HEAD_SHA from $HEAD_REPO, GITHUB_SHA $GITHUB_SHA, attempt $GITHUB_RUN_ATTEMPT"
+          { echo "## spike summary"; echo "PR $PR_NUMBER, head \`$HEAD_SHA\` from $HEAD_REPO"; } >> "$GITHUB_STEP_SUMMARY"
+      - name: A line note on the changed line
+        run: echo "::warning file=change.txt,line=1,title=pairrun · likely cause::spike annotation on change.txt line 1"
+      - name: Slow step (for the cancel test)
+        run: sleep "$(cat sleep.txt 2>/dev/null || echo 5)"
+      - name: Write the result
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          mkdir -p out
+          printf '{"headSha":"%s","verdict":"pass"}\n' "$HEAD_SHA" > out/result.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: pairrun-result
+          path: out/
+          retention-days: 3
