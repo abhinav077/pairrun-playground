@@ -1,0 +1,28 @@
+# pairrun on every pull request: the shop's flows on the PR's merge base and on
+# the PR, alternating on one GitHub machine. The result is on the run's summary
+# page, with notes on the changed lines; pairrun-report.yml then writes the
+# PR's comment and the `pairrun` status.
+name: pairrun measure
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'aa: compare this commit with itself, to measure noise'
+        type: choice
+        options: [aa]
+permissions:
+  contents: read
+  # Only used on the PR that adds pairrun, which posts its own comment.
+  pull-requests: write
+  statuses: write
+concurrency:
+  group: pairrun-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+jobs:
+  measure:
+    uses: abhinav077/pairrun/.github/workflows/measure.yml@m11-report
+    with:
+      mode: ${{ inputs.mode }}
+    secrets: inherit
