@@ -14,4 +14,4 @@ concurrency:
   group: pairrun-report-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
 jobs:
   report:
-    uses: abhinav077/pairrun/.github/workflows/report.yml@m11-report
+    uses: abhinav077/pairrun/.github/workflows/report.yml@main
