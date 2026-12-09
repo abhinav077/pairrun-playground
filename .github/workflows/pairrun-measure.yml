@@ -24,5 +24,5 @@ jobs:
   measure:
     uses: abhinav077/pairrun/.github/workflows/measure.yml@m11-report
     with:
-      mode: ${{ inputs.mode }}
+      mode: quick
     secrets: inherit
