@@ -27,3 +27,42 @@ auth:
 # A blocking regression (LCP, CLS, a new uncaught exception, N+1 queries) fails
 # the `pairrun` status, which main requires.
 blocking: on
+
+# From pairrun calibrate-report on 2026-12-16: 20 A/A comparisons on GitHub, 4 CPUs.
+# How much one pair's difference spreads; pairrun turns it into the smallest change it reports.
+# Run the calibration again when the app or the machines change a lot.
+noise:
+  "account":
+    lcp: "15.3%"
+    cls: 0
+    fcp: "15.3%"
+    ttfb: "12.8%"
+    main_thread_cpu: "4.5%"
+    server_cpu: "55.7%"
+  "browse":
+    lcp: "17%"
+    cls: 0
+    fcp: "21.8%"
+    ttfb: "12.9%"
+    main_thread_cpu: "5.4%"
+    server_cpu: "39.8%"
+  "checkout":
+    lcp: "13.8%"
+    cls: 0
+    fcp: "14%"
+    ttfb: "12.5%"
+    main_thread_cpu: "3.2%"
+    server_cpu: "28.8%"
+  "login":
+    lcp: "13%"
+    cls: 0
+    fcp: "13%"
+    ttfb: "16.3%"
+    main_thread_cpu: "3.5%"
+    server_cpu: "29.7%"
+# When and on what the noise above was measured: pairrun notes in the PR comment
+# when it gets old or the flows and app setup change after it.
+calibration:
+  date: "2026-12-16"
+  comparisons: 20
+  fingerprint: "7dd62d1674e96f6d"
