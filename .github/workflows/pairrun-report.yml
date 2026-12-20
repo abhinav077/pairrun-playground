@@ -13,11 +13,5 @@ permissions:
 concurrency:
   group: pairrun-report-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
 jobs:
-  # TEMPORARY (pairrun M22 demo): pairrun's report Action from the m22 branch, built from source.
   report:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: abhinav077/pairrun/report@m22-pr-commands
-        with:
-          pairrun-version: source
+    uses: abhinav077/pairrun/.github/workflows/report.yml@main
