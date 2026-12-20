@@ -1,0 +1,22 @@
+# TEMPORARY (pairrun M22 demo): answers /pairrun commands with the m22 branch, built from source.
+name: pairrun command
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  pull-requests: write
+  issues: write
+  statuses: write
+  actions: write
+  contents: read
+concurrency:
+  group: pairrun-command-${{ github.event.issue.number }}
+jobs:
+  command:
+    if: github.event.issue.pull_request && contains(github.event.comment.body, '/pairrun') && github.event.comment.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: abhinav077/pairrun/report@m22-pr-commands
+        with:
+          pairrun-version: source
