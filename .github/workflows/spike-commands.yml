@@ -1,0 +1,34 @@
+# Temporary (pairrun M22 spike): checks what an issue_comment workflow's token can do.
+name: spike commands
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  actions: write
+  pull-requests: write
+  issues: write
+  contents: read
+jobs:
+  spike:
+    if: github.event.issue.pull_request && startsWith(github.event.comment.body, '/spike')
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          LOGIN: ${{ github.event.comment.user.login }}
+          ASSOC: ${{ github.event.comment.author_association }}
+          PR: ${{ github.event.issue.number }}
+          BODY: ${{ github.event.comment.body }}
+        run: |
+          set -x
+          echo "association: $ASSOC"
+          gh api "repos/$REPO/collaborators/$LOGIN/permission" -q '{permission, role_name: .role_name}' || echo "PERMISSION CALL FAILED"
+          gh api "repos/$REPO/collaborators/github-actions%5Bbot%5D/permission" -q .permission || echo "bot permission call failed"
+          gh api -X POST "repos/$REPO/issues/$PR/labels" -f 'labels[]=pairrun: full' -q '.[].name' || echo "LABEL FAILED"
+          if [[ "$BODY" == *rerun* ]]; then
+            sha=$(gh api "repos/$REPO/pulls/$PR" -q .head.sha)
+            run=$(gh api "repos/$REPO/actions/runs?head_sha=$sha&event=pull_request&per_page=20" -q '[.workflow_runs[] | select(.name=="pairrun measure")][0].id')
+            echo "rerunning $run"
+            gh api -X POST "repos/$REPO/actions/runs/$run/rerun" && echo RERUN-OK || echo "RERUN FAILED"
+          fi
