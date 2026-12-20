@@ -5,8 +5,6 @@ import { HERO, heroImageUrl } from '@/lib/images';
 import { isPlanted } from '@/lib/planted';
 
 export default async function HomePage() {
-  // Demo (pairrun M23 slow creep): 10 ms more server work, too little to report on its own.
-  await new Promise((resolve) => setTimeout(resolve, 10));
   const products = await listProducts();
   // Planted regression (slow-image): links the unoptimised original (1.7 MB)
   // instead of the compressed picture, so the biggest thing on the page loads slowly.

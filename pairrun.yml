@@ -27,8 +27,6 @@ auth:
 # A blocking regression (LCP, CLS, a new uncaught exception, N+1 queries) fails
 # the `pairrun` status, which main requires.
 blocking: on
-# TEMPORARY (pairrun M23 demo): a comment on every PR, so each keeps its timing results for history.
-comment: always
 
 # From pairrun calibrate-report on 2026-12-16: 20 A/A comparisons on GitHub, 4 CPUs.
 # How much one pair's difference spreads; pairrun turns it into the smallest change it reports.
