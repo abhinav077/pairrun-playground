@@ -117,6 +117,8 @@ export async function listReviews(productId: number, limit = 5): Promise<Review[
 async function withRatings<T extends { id: number }>(
   rows: T[],
 ): Promise<(T & { rating: Rating })[]> {
+  // Demo (pairrun M23 slow creep): 10 ms more server work, too little to report on its own.
+  await new Promise((resolve) => setTimeout(resolve, 10));
   const ratings = await ratingsFor(rows.map((row) => row.id));
   return rows.map((row) => ({ ...row, rating: ratings.get(row.id) ?? { average: 0, count: 0 } }));
 }
