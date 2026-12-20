@@ -1,5 +1,3 @@
-# After each measure run: the PR's comment and the `pairrun` commit status.
-# Runs from main, never runs the PR's code, and works for fork PRs.
 name: pairrun report
 on:
   workflow_run:
@@ -10,8 +8,16 @@ permissions:
   statuses: write
   actions: read
   contents: read
+  # Reads the release check's issue for its line in the comment.
+  issues: read
 concurrency:
   group: pairrun-report-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
 jobs:
+  # TEMPORARY (pairrun M23 demo): pairrun's report Action from the m23 branch, built from source.
   report:
-    uses: abhinav077/pairrun/.github/workflows/report.yml@main
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: abhinav077/pairrun/report@m23-agents
+        with:
+          pairrun-version: source
