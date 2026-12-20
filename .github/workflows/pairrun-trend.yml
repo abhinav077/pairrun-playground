@@ -86,7 +86,6 @@ jobs:
           job-timeout-minutes: 60
           artifact-suffix: -trend
           pairrun-version: source
-          secrets: ${{ toJSON(secrets) }}
   publish:
     needs: [find, measure]
     if: ${{ !cancelled() && needs.find.outputs.skip == 'false' }}
