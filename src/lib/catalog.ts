@@ -60,6 +60,8 @@ export const getCategory = cache(async (slug: string): Promise<Category | undefi
 });
 
 export async function listProducts(): Promise<ProductSummary[]> {
+  // Demo (pairrun M23 slow creep): 10 ms more server work, too little to report on its own.
+  await new Promise((resolve) => setTimeout(resolve, 10));
   const rows = await db.select(summaryColumns).from(products).orderBy(asc(products.id));
   return withRatings(rows);
 }
