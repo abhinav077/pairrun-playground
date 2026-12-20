@@ -13,3 +13,4 @@ git commit -am "Try the slow image" && git push -u origin try-slow-image
 The run's summary page shows pairrun's result, and the changed line gets a note.
 
 The shop itself is described in [SHOP.md](SHOP.md). Nothing here is for sale.
+
