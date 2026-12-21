@@ -23,7 +23,7 @@ export default async function HomePage() {
           fetchPriority="high"
         />
         <div className="hero-text">
-          <h1>Good things for every day</h1>
+          <h1>Good things for every day of the year</h1>
           <p>Kitchen, outdoor, desk and home goods, made to last.</p>
         </div>
       </section>
