@@ -123,7 +123,7 @@ async function withRatings<T extends { id: number }>(
 async function ratingsFor(productIds: number[]): Promise<Map<number, Rating>> {
   if (productIds.length === 0) return new Map();
   // Planted regression (n-plus-one): one query per product instead of one for all.
-  if (isPlanted('n-plus-one')) return ratingsOneByOne(productIds);
+  if (productIds.length > 0) return ratingsOneByOne(productIds);
   const rows = await db
     .select({ productId: reviews.productId, average: avg(reviews.rating), count: count() })
     .from(reviews)
