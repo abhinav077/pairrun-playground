@@ -1,0 +1,17 @@
+# .github/workflows/pairrun-warm.yml
+# Gets each new commit of your default branch ready for pairrun: builds it and
+# records which files each flow loads, so PRs build less and run fewer flows.
+name: pairrun warm
+on:
+  push:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: pairrun-warm
+jobs:
+  warm:
+    # Only the default branch: its caches are the ones every PR can read.
+    if: github.ref_name == github.event.repository.default_branch
+    uses: abhinav077/pairrun/.github/workflows/warm.yml@v1
+    secrets: inherit
