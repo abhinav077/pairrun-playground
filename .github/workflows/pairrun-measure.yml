@@ -22,7 +22,7 @@ concurrency:
   cancel-in-progress: true
 jobs:
   measure:
-    uses: abhinav077/pairrun/.github/workflows/measure.yml@m11-report
+    uses: abhinav077/pairrun/.github/workflows/measure.yml@main
     with:
       mode: ${{ inputs.mode }}
     secrets: inherit
