@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pairrun results · abhinav077/pairrun-playground</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #656d76; --line: #d0d7de; --bg: #fff; --link: #0969da; --accent: #2a6fdb; }
+@media (prefers-color-scheme: dark) { :root { --fg: #e6edf3; --muted: #8d96a0; --line: #30363d; --bg: #0d1117; --link: #4493f8; --accent: #4a8bf0; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 20px; margin: 40px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+h2 { font-size: 16px; margin: 24px 0 8px; }
+table { border-collapse: collapse; margin: 8px 0; }
+th, td { border: 1px solid var(--line); padding: 4px 10px; text-align: left; }
+code { font-size: 13px; }
+details { margin: 8px 0; }
+.legend { color: var(--muted); }
+.legend .base { color: #2a6fdb; } .legend .pr { color: #e0781f; }
+.charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+svg { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; font-size: 10px; fill: var(--muted); }
+svg .title { font-size: 12px; font-weight: 600; fill: var(--fg); }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+figure { margin: 0; } img { width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+figcaption { color: var(--muted); font-size: 13px; }
+
+a { color: var(--link); }
+.wide { overflow-x: auto; }
+td { vertical-align: top; } td ul { margin: 0; padding-left: 18px; }
+.verdict { white-space: nowrap; }
+svg { border: 0; }
+.band { fill: var(--accent); opacity: .16; }
+.line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linejoin: round; }
+.dot { fill: var(--accent); stroke: var(--bg); stroke-width: 2; }
+.zero { stroke: var(--muted); stroke-width: 1; }
+figcaption strong { color: var(--fg); }
+</style>
+</head>
+<body>
+<main>
+<h1>pairrun results</h1>
+<p class="legend"><a href="https://github.com/abhinav077/pairrun-playground">abhinav077/pairrun-playground</a> · each pull request against the commit it branched from</p>
+<h2>Pull requests</h2>
+<p>No results yet.</p>
+<h2>Main branch</h2>
+
+<p class="legend">Each merged pull request's change, added up. The band is the 95% interval: where it ends above zero (📈, first), the flow got slower for real, even if no single pull request was big enough to block.</p>
+<div class="charts"><figure><figcaption>📈 <strong>browse · TTFB</strong> +32.4% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="browse · TTFB: +32.4% over 3 merged pull requests">
+<polygon points="48.0,125.7 178.0,112.9 308.0,26.0 308.0,58.0 178.0,138.8 48.0,140.0" class="band"/>
+<line x1="48" y1="115.7" x2="308" y2="115.7" class="zero"/>
+<text x="42" y="118.7" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+40.8%</text><text x="42" y="143.0" text-anchor="end">−8.8%</text>
+<polyline points="48.0,132.9 178.0,125.9 308.0,42.0" class="line"/><circle cx="48.0" cy="132.9" r="4" class="dot"/><circle cx="48.0" cy="132.9" r="12" fill="transparent"><title>#10: −6.3%, −6.3% added up</title></circle><circle cx="178.0" cy="125.9" r="4" class="dot"/><circle cx="178.0" cy="125.9" r="12" fill="transparent"><title>#11: +2.7%, −3.8% added up</title></circle><circle cx="308.0" cy="42.0" r="4" class="dot"/><circle cx="308.0" cy="42.0" r="12" fill="transparent"><title>#12: +37.6%, +32.4% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption>📈 <strong>browse · Main-thread CPU</strong> +6.3% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="browse · Main-thread CPU: +6.3% over 3 merged pull requests">
+<polygon points="48.0,87.4 178.0,78.7 308.0,26.0 308.0,88.5 178.0,136.6 48.0,140.0" class="band"/>
+<line x1="48" y1="125.8" x2="308" y2="125.8" class="zero"/>
+<text x="42" y="128.8" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+9.3%</text><text x="42" y="143.0" text-anchor="end">−1.3%</text>
+<polyline points="48.0,113.7 178.0,107.7 308.0,57.3" class="line"/><circle cx="48.0" cy="113.7" r="4" class="dot"/><circle cx="48.0" cy="113.7" r="12" fill="transparent"><title>#10: +1.1%, +1.1% added up</title></circle><circle cx="178.0" cy="107.7" r="4" class="dot"/><circle cx="178.0" cy="107.7" r="12" fill="transparent"><title>#11: +0.5%, +1.6% added up</title></circle><circle cx="308.0" cy="57.3" r="4" class="dot"/><circle cx="308.0" cy="57.3" r="12" fill="transparent"><title>#12: +4.6%, +6.3% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption>📈 <strong>checkout · LCP</strong> +22.5% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="checkout · LCP: +22.5% over 3 merged pull requests">
+<polygon points="48.0,97.4 178.0,90.1 308.0,26.0 308.0,82.0 178.0,140.0 48.0,132.7" class="band"/>
+<line x1="48" y1="115.1" x2="308" y2="115.1" class="zero"/>
+<text x="42" y="118.1" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+34.4%</text><text x="42" y="143.0" text-anchor="end">−7.9%</text>
+<polyline points="48.0,115.1 178.0,115.1 308.0,54.0" class="line"/><circle cx="48.0" cy="115.1" r="4" class="dot"/><circle cx="48.0" cy="115.1" r="12" fill="transparent"><title>#10: 0.0%, 0.0% added up</title></circle><circle cx="178.0" cy="115.1" r="4" class="dot"/><circle cx="178.0" cy="115.1" r="12" fill="transparent"><title>#11: 0.0%, 0.0% added up</title></circle><circle cx="308.0" cy="54.0" r="4" class="dot"/><circle cx="308.0" cy="54.0" r="12" fill="transparent"><title>#12: +22.5%, +22.5% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption>📈 <strong>checkout · FCP</strong> +22.0% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="checkout · FCP: +22.0% over 3 merged pull requests">
+<polygon points="48.0,97.0 178.0,86.7 308.0,26.0 308.0,82.2 178.0,140.0 48.0,129.7" class="band"/>
+<line x1="48" y1="113.4" x2="308" y2="113.4" class="zero"/>
+<text x="42" y="116.4" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+34.0%</text><text x="42" y="143.0" text-anchor="end">−8.5%</text>
+<polyline points="48.0,113.4 178.0,113.4 308.0,54.1" class="line"/><circle cx="48.0" cy="113.4" r="4" class="dot"/><circle cx="48.0" cy="113.4" r="12" fill="transparent"><title>#10: 0.0%, 0.0% added up</title></circle><circle cx="178.0" cy="113.4" r="4" class="dot"/><circle cx="178.0" cy="113.4" r="12" fill="transparent"><title>#11: 0.0%, 0.0% added up</title></circle><circle cx="308.0" cy="54.1" r="4" class="dot"/><circle cx="308.0" cy="54.1" r="12" fill="transparent"><title>#12: +22.0%, +22.0% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption>📈 <strong>checkout · TTFB</strong> +83.7% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="checkout · TTFB: +83.7% over 3 merged pull requests">
+<polygon points="48.0,127.2 178.0,112.5 308.0,26.0 308.0,56.1 178.0,140.0 48.0,138.8" class="band"/>
+<line x1="48" y1="131.6" x2="308" y2="131.6" class="zero"/>
+<text x="42" y="134.6" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+103.3%</text>
+<polyline points="48.0,133.0 178.0,126.3 308.0,41.0" class="line"/><circle cx="48.0" cy="133.0" r="4" class="dot"/><circle cx="48.0" cy="133.0" r="12" fill="transparent"><title>#10: −0.9%, −0.9% added up</title></circle><circle cx="178.0" cy="126.3" r="4" class="dot"/><circle cx="178.0" cy="126.3" r="12" fill="transparent"><title>#11: +4.6%, +3.6% added up</title></circle><circle cx="308.0" cy="41.0" r="4" class="dot"/><circle cx="308.0" cy="41.0" r="12" fill="transparent"><title>#12: +77.3%, +83.7% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption>📈 <strong>checkout · Server CPU</strong> +11.5% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="checkout · Server CPU: +11.5% over 3 merged pull requests">
+<polygon points="48.0,67.8 178.0,40.5 308.0,26.0 308.0,107.5 178.0,117.5 48.0,127.4" class="band"/>
+<line x1="48" y1="140.0" x2="308" y2="140.0" class="zero"/>
+<text x="42" y="143.0" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+18.4%</text>
+<polyline points="48.0,97.6 178.0,79.0 308.0,66.7" class="line"/><circle cx="48.0" cy="97.6" r="4" class="dot"/><circle cx="48.0" cy="97.6" r="12" fill="transparent"><title>#10: +6.5%, +6.5% added up</title></circle><circle cx="178.0" cy="79.0" r="4" class="dot"/><circle cx="178.0" cy="79.0" r="12" fill="transparent"><title>#11: +2.8%, +9.5% added up</title></circle><circle cx="308.0" cy="66.7" r="4" class="dot"/><circle cx="308.0" cy="66.7" r="12" fill="transparent"><title>#12: +1.8%, +11.5% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption><strong>account · LCP</strong> −5.7% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="account · LCP: −5.7% over 3 merged pull requests">
+<polygon points="48.0,26.4 178.0,26.0 308.0,35.9 308.0,140.0 178.0,112.9 48.0,72.6" class="band"/>
+<line x1="48" y1="49.5" x2="308" y2="49.5" class="zero"/>
+<text x="42" y="52.5" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+3.6%</text><text x="42" y="143.0" text-anchor="end">−12.8%</text>
+<polyline points="48.0,49.5 178.0,69.4 308.0,88.0" class="line"/><circle cx="48.0" cy="49.5" r="4" class="dot"/><circle cx="48.0" cy="49.5" r="12" fill="transparent"><title>#10: 0.0%, 0.0% added up</title></circle><circle cx="178.0" cy="69.4" r="4" class="dot"/><circle cx="178.0" cy="69.4" r="12" fill="transparent"><title>#11: −3.0%, −3.0% added up</title></circle><circle cx="308.0" cy="88.0" r="4" class="dot"/><circle cx="308.0" cy="88.0" r="12" fill="transparent"><title>#12: −2.8%, −5.7% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption><strong>account · FCP</strong> −5.7% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="account · FCP: −5.7% over 3 merged pull requests">
+<polygon points="48.0,26.4 178.0,26.0 308.0,35.9 308.0,140.0 178.0,112.9 48.0,72.6" class="band"/>
+<line x1="48" y1="49.5" x2="308" y2="49.5" class="zero"/>
+<text x="42" y="52.5" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+3.6%</text><text x="42" y="143.0" text-anchor="end">−12.8%</text>
+<polyline points="48.0,49.5 178.0,69.4 308.0,88.0" class="line"/><circle cx="48.0" cy="49.5" r="4" class="dot"/><circle cx="48.0" cy="49.5" r="12" fill="transparent"><title>#10: 0.0%, 0.0% added up</title></circle><circle cx="178.0" cy="69.4" r="4" class="dot"/><circle cx="178.0" cy="69.4" r="12" fill="transparent"><title>#11: −3.0%, −3.0% added up</title></circle><circle cx="308.0" cy="88.0" r="4" class="dot"/><circle cx="308.0" cy="88.0" r="12" fill="transparent"><title>#12: −2.8%, −5.7% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption><strong>account · TTFB</strong> +2.6% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="account · TTFB: +2.6% over 3 merged pull requests">
+<polygon points="48.0,91.6 178.0,51.9 308.0,26.0 308.0,129.6 178.0,131.9 48.0,140.0" class="band"/>
+<line x1="48" y1="97.3" x2="308" y2="97.3" class="zero"/>
+<text x="42" y="100.3" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+9.9%</text><text x="42" y="143.0" text-anchor="end">−5.5%</text>
+<polyline points="48.0,115.8 178.0,91.9 308.0,77.8" class="line"/><circle cx="48.0" cy="115.8" r="4" class="dot"/><circle cx="48.0" cy="115.8" r="12" fill="transparent"><title>#10: −2.4%, −2.4% added up</title></circle><circle cx="178.0" cy="91.9" r="4" class="dot"/><circle cx="178.0" cy="91.9" r="12" fill="transparent"><title>#11: +3.2%, +0.7% added up</title></circle><circle cx="308.0" cy="77.8" r="4" class="dot"/><circle cx="308.0" cy="77.8" r="12" fill="transparent"><title>#12: +1.9%, +2.6% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption><strong>account · Main-thread CPU</strong> −0.4% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="account · Main-thread CPU: −0.4% over 3 merged pull requests">
+<polygon points="48.0,54.4 178.0,35.4 308.0,26.0 308.0,140.0 178.0,138.3 48.0,124.1" class="band"/>
+<line x1="48" y1="71.3" x2="308" y2="71.3" class="zero"/>
+<text x="42" y="74.3" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+1.5%</text><text x="42" y="143.0" text-anchor="end">−2.3%</text>
+<polyline points="48.0,89.3 178.0,86.9 308.0,83.0" class="line"/><circle cx="48.0" cy="89.3" r="4" class="dot"/><circle cx="48.0" cy="89.3" r="12" fill="transparent"><title>#10: −0.6%, −0.6% added up</title></circle><circle cx="178.0" cy="86.9" r="4" class="dot"/><circle cx="178.0" cy="86.9" r="12" fill="transparent"><title>#11: +0.1%, −0.5% added up</title></circle><circle cx="308.0" cy="83.0" r="4" class="dot"/><circle cx="308.0" cy="83.0" r="12" fill="transparent"><title>#12: +0.1%, −0.4% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption><strong>account · Server CPU</strong> +5.0% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="account · Server CPU: +5.0% over 3 merged pull requests">
+<polygon points="48.0,46.1 178.0,26.0 308.0,28.4 308.0,132.0 178.0,127.5 48.0,140.0" class="band"/>
+<line x1="48" y1="105.3" x2="308" y2="105.3" class="zero"/>
+<text x="42" y="108.3" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+16.5%</text><text x="42" y="143.0" text-anchor="end">−6.5%</text>
+<polyline points="48.0,93.1 178.0,76.8 308.0,80.2" class="line"/><circle cx="48.0" cy="93.1" r="4" class="dot"/><circle cx="48.0" cy="93.1" r="12" fill="transparent"><title>#10: +2.4%, +2.4% added up</title></circle><circle cx="178.0" cy="76.8" r="4" class="dot"/><circle cx="178.0" cy="76.8" r="12" fill="transparent"><title>#11: +3.2%, +5.7% added up</title></circle><circle cx="308.0" cy="80.2" r="4" class="dot"/><circle cx="308.0" cy="80.2" r="12" fill="transparent"><title>#12: −0.7%, +5.0% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption><strong>browse · LCP</strong> +1.7% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="browse · LCP: +1.7% over 3 merged pull requests">
+<polygon points="48.0,61.2 178.0,65.7 308.0,26.0 308.0,104.6 178.0,140.0 48.0,101.6" class="band"/>
+<line x1="48" y1="71.7" x2="308" y2="71.7" class="zero"/>
+<text x="42" y="74.7" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+12.8%</text><text x="42" y="143.0" text-anchor="end">−16.5%</text>
+<polyline points="48.0,81.4 178.0,102.8 308.0,65.3" class="line"/><circle cx="48.0" cy="81.4" r="4" class="dot"/><circle cx="48.0" cy="81.4" r="12" fill="transparent"><title>#10: −2.5%, −2.5% added up</title></circle><circle cx="178.0" cy="102.8" r="4" class="dot"/><circle cx="178.0" cy="102.8" r="12" fill="transparent"><title>#11: −5.5%, −7.9% added up</title></circle><circle cx="308.0" cy="65.3" r="4" class="dot"/><circle cx="308.0" cy="65.3" r="12" fill="transparent"><title>#12: +10.4%, +1.7% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption><strong>browse · FCP</strong> −4.6% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="browse · FCP: −4.6% over 3 merged pull requests">
+<polygon points="48.0,33.9 178.0,50.7 308.0,26.0 308.0,119.9 178.0,140.0 48.0,91.7" class="band"/>
+<line x1="48" y1="58.7" x2="308" y2="58.7" class="zero"/>
+<text x="42" y="61.7" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+11.5%</text><text x="42" y="143.0" text-anchor="end">−23.7%</text>
+<polyline points="48.0,62.8 178.0,95.3 308.0,72.9" class="line"/><circle cx="48.0" cy="62.8" r="4" class="dot"/><circle cx="48.0" cy="62.8" r="12" fill="transparent"><title>#10: −1.4%, −1.4% added up</title></circle><circle cx="178.0" cy="95.3" r="4" class="dot"/><circle cx="178.0" cy="95.3" r="12" fill="transparent"><title>#11: −10.3%, −11.5% added up</title></circle><circle cx="308.0" cy="72.9" r="4" class="dot"/><circle cx="308.0" cy="72.9" r="12" fill="transparent"><title>#12: +7.8%, −4.6% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption><strong>browse · Server CPU</strong> +2.0% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="browse · Server CPU: +2.0% over 3 merged pull requests">
+<polygon points="48.0,65.7 178.0,34.4 308.0,26.0 308.0,136.2 178.0,140.0 48.0,102.1" class="band"/>
+<line x1="48" y1="91.3" x2="308" y2="91.3" class="zero"/>
+<text x="42" y="94.3" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+13.7%</text><text x="42" y="143.0" text-anchor="end">−9.2%</text>
+<polyline points="48.0,83.9 178.0,87.2 308.0,81.1" class="line"/><circle cx="48.0" cy="83.9" r="4" class="dot"/><circle cx="48.0" cy="83.9" r="12" fill="transparent"><title>#10: +1.5%, +1.5% added up</title></circle><circle cx="178.0" cy="87.2" r="4" class="dot"/><circle cx="178.0" cy="87.2" r="12" fill="transparent"><title>#11: −0.7%, +0.8% added up</title></circle><circle cx="308.0" cy="81.1" r="4" class="dot"/><circle cx="308.0" cy="81.1" r="12" fill="transparent"><title>#12: +1.2%, +2.0% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption><strong>checkout · Main-thread CPU</strong> +0.5% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="checkout · Main-thread CPU: +0.5% over 3 merged pull requests">
+<polygon points="48.0,60.6 178.0,36.7 308.0,26.0 308.0,123.8 178.0,128.1 48.0,140.0" class="band"/>
+<line x1="48" y1="88.2" x2="308" y2="88.2" class="zero"/>
+<text x="42" y="91.2" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+2.2%</text><text x="42" y="143.0" text-anchor="end">−1.8%</text>
+<polyline points="48.0,100.3 178.0,82.4 308.0,74.9" class="line"/><circle cx="48.0" cy="100.3" r="4" class="dot"/><circle cx="48.0" cy="100.3" r="12" fill="transparent"><title>#10: −0.4%, −0.4% added up</title></circle><circle cx="178.0" cy="82.4" r="4" class="dot"/><circle cx="178.0" cy="82.4" r="12" fill="transparent"><title>#11: +0.6%, +0.2% added up</title></circle><circle cx="308.0" cy="74.9" r="4" class="dot"/><circle cx="308.0" cy="74.9" r="12" fill="transparent"><title>#12: +0.3%, +0.5% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption><strong>login · LCP</strong> −3.6% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="login · LCP: −3.6% over 3 merged pull requests">
+<polygon points="48.0,30.4 178.0,26.0 308.0,44.4 308.0,140.0 178.0,99.0 48.0,94.5" class="band"/>
+<line x1="48" y1="62.5" x2="308" y2="62.5" class="zero"/>
+<text x="42" y="65.5" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+4.7%</text><text x="42" y="143.0" text-anchor="end">−9.2%</text>
+<polyline points="48.0,62.5 178.0,62.5 308.0,92.2" class="line"/><circle cx="48.0" cy="62.5" r="4" class="dot"/><circle cx="48.0" cy="62.5" r="12" fill="transparent"><title>#10: 0.0%, 0.0% added up</title></circle><circle cx="178.0" cy="62.5" r="4" class="dot"/><circle cx="178.0" cy="62.5" r="12" fill="transparent"><title>#11: 0.0%, 0.0% added up</title></circle><circle cx="308.0" cy="92.2" r="4" class="dot"/><circle cx="308.0" cy="92.2" r="12" fill="transparent"><title>#12: −3.6%, −3.6% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption><strong>login · FCP</strong> −3.6% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="login · FCP: −3.6% over 3 merged pull requests">
+<polygon points="48.0,30.4 178.0,26.0 308.0,44.4 308.0,140.0 178.0,99.0 48.0,94.5" class="band"/>
+<line x1="48" y1="62.5" x2="308" y2="62.5" class="zero"/>
+<text x="42" y="65.5" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+4.7%</text><text x="42" y="143.0" text-anchor="end">−9.2%</text>
+<polyline points="48.0,62.5 178.0,62.5 308.0,92.2" class="line"/><circle cx="48.0" cy="62.5" r="4" class="dot"/><circle cx="48.0" cy="62.5" r="12" fill="transparent"><title>#10: 0.0%, 0.0% added up</title></circle><circle cx="178.0" cy="62.5" r="4" class="dot"/><circle cx="178.0" cy="62.5" r="12" fill="transparent"><title>#11: 0.0%, 0.0% added up</title></circle><circle cx="308.0" cy="92.2" r="4" class="dot"/><circle cx="308.0" cy="92.2" r="12" fill="transparent"><title>#12: −3.6%, −3.6% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption><strong>login · TTFB</strong> −0.4% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="login · TTFB: −0.4% over 3 merged pull requests">
+<polygon points="48.0,49.9 178.0,29.1 308.0,26.0 308.0,140.0 178.0,131.4 48.0,121.0" class="band"/>
+<line x1="48" y1="81.0" x2="308" y2="81.0" class="zero"/>
+<text x="42" y="84.0" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+12.2%</text><text x="42" y="143.0" text-anchor="end">−11.6%</text>
+<polyline points="48.0,85.4 178.0,80.3 308.0,83.0" class="line"/><circle cx="48.0" cy="85.4" r="4" class="dot"/><circle cx="48.0" cy="85.4" r="12" fill="transparent"><title>#10: −0.9%, −0.9% added up</title></circle><circle cx="178.0" cy="80.3" r="4" class="dot"/><circle cx="178.0" cy="80.3" r="12" fill="transparent"><title>#11: +1.1%, +0.2% added up</title></circle><circle cx="308.0" cy="83.0" r="4" class="dot"/><circle cx="308.0" cy="83.0" r="12" fill="transparent"><title>#12: −0.6%, −0.4% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption><strong>login · Main-thread CPU</strong> −0.6% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="login · Main-thread CPU: −0.6% over 3 merged pull requests">
+<polygon points="48.0,38.7 178.0,26.0 308.0,35.2 308.0,140.0 178.0,122.6 48.0,126.9" class="band"/>
+<line x1="48" y1="70.6" x2="308" y2="70.6" class="zero"/>
+<text x="42" y="73.6" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+1.6%</text><text x="42" y="143.0" text-anchor="end">−2.4%</text>
+<polyline points="48.0,82.8 178.0,74.3 308.0,87.6" class="line"/><circle cx="48.0" cy="82.8" r="4" class="dot"/><circle cx="48.0" cy="82.8" r="12" fill="transparent"><title>#10: −0.4%, −0.4% added up</title></circle><circle cx="178.0" cy="74.3" r="4" class="dot"/><circle cx="178.0" cy="74.3" r="12" fill="transparent"><title>#11: +0.3%, −0.1% added up</title></circle><circle cx="308.0" cy="87.6" r="4" class="dot"/><circle cx="308.0" cy="87.6" r="12" fill="transparent"><title>#12: −0.5%, −0.6% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure><figure><figcaption><strong>login · Server CPU</strong> +2.8% over 3 PRs</figcaption>
+<svg viewBox="0 0 320 160" role="img" aria-label="login · Server CPU: +2.8% over 3 merged pull requests">
+<polygon points="48.0,50.5 178.0,31.9 308.0,26.0 308.0,137.1 178.0,136.6 48.0,140.0" class="band"/>
+<line x1="48" y1="110.2" x2="308" y2="110.2" class="zero"/>
+<text x="42" y="113.2" text-anchor="end">0.0%</text><text x="42" y="29.0" text-anchor="end">+8.6%</text><text x="42" y="143.0" text-anchor="end">−2.9%</text>
+<polyline points="48.0,95.3 178.0,84.2 308.0,81.6" class="line"/><circle cx="48.0" cy="95.3" r="4" class="dot"/><circle cx="48.0" cy="95.3" r="12" fill="transparent"><title>#10: +1.5%, +1.5% added up</title></circle><circle cx="178.0" cy="84.2" r="4" class="dot"/><circle cx="178.0" cy="84.2" r="12" fill="transparent"><title>#11: +1.1%, +2.6% added up</title></circle><circle cx="308.0" cy="81.6" r="4" class="dot"/><circle cx="308.0" cy="81.6" r="12" fill="transparent"><title>#12: +0.3%, +2.8% added up</title></circle>
+<text x="48" y="156">#10</text>
+<text x="308" y="156" text-anchor="end">#12</text>
+</svg></figure></div>
+<details><summary>The same as a table</summary><div class="wide"><table><thead><tr><th>Flow</th><th>Metric</th><th>Merged PR</th><th>Its change</th><th>Added up</th><th>95% interval</th></tr></thead><tbody><tr><td>browse</td><td>TTFB</td><td>#10</td><td>−6.3%</td><td>−6.3%</td><td>−8.8% … −3.7%</td></tr>
+<tr><td>browse</td><td>TTFB</td><td>#11</td><td>+2.7%</td><td>−3.8%</td><td>−8.4% … +1.1%</td></tr>
+<tr><td>browse</td><td>TTFB</td><td>#12</td><td>+37.6%</td><td>+32.4%</td><td>+24.6% … +40.8%</td></tr>
+<tr><td>browse</td><td>Main-thread CPU</td><td>#10</td><td>+1.1%</td><td>+1.1%</td><td>−1.3% … +3.5%</td></tr>
+<tr><td>browse</td><td>Main-thread CPU</td><td>#11</td><td>+0.5%</td><td>+1.6%</td><td>−1.0% … +4.3%</td></tr>
+<tr><td>browse</td><td>Main-thread CPU</td><td>#12</td><td>+4.6%</td><td>+6.3%</td><td>+3.4% … +9.3%</td></tr>
+<tr><td>checkout</td><td>LCP</td><td>#10</td><td>0.0%</td><td>0.0%</td><td>−5.7% … +6.1%</td></tr>
+<tr><td>checkout</td><td>LCP</td><td>#11</td><td>0.0%</td><td>0.0%</td><td>−7.9% … +8.6%</td></tr>
+<tr><td>checkout</td><td>LCP</td><td>#12</td><td>+22.5%</td><td>+22.5%</td><td>+11.6% … +34.4%</td></tr>
+<tr><td>checkout</td><td>FCP</td><td>#10</td><td>0.0%</td><td>0.0%</td><td>−5.3% … +5.6%</td></tr>
+<tr><td>checkout</td><td>FCP</td><td>#11</td><td>0.0%</td><td>0.0%</td><td>−8.5% … +9.3%</td></tr>
+<tr><td>checkout</td><td>FCP</td><td>#12</td><td>+22.0%</td><td>+22.0%</td><td>+11.0% … +34.0%</td></tr>
+<tr><td>checkout</td><td>TTFB</td><td>#10</td><td>−0.9%</td><td>−0.9%</td><td>−4.7% … +3.0%</td></tr>
+<tr><td>checkout</td><td>TTFB</td><td>#11</td><td>+4.6%</td><td>+3.6%</td><td>−5.5% … +13.7%</td></tr>
+<tr><td>checkout</td><td>TTFB</td><td>#12</td><td>+77.3%</td><td>+83.7%</td><td>+66.1% … +103.3%</td></tr>
+<tr><td>checkout</td><td>Server CPU</td><td>#10</td><td>+6.5%</td><td>+6.5%</td><td>+1.9% … +11.3%</td></tr>
+<tr><td>checkout</td><td>Server CPU</td><td>#11</td><td>+2.8%</td><td>+9.5%</td><td>+3.4% … +15.9%</td></tr>
+<tr><td>checkout</td><td>Server CPU</td><td>#12</td><td>+1.8%</td><td>+11.5%</td><td>+4.9% … +18.4%</td></tr>
+<tr><td>account</td><td>LCP</td><td>#10</td><td>0.0%</td><td>0.0%</td><td>−3.4% … +3.6%</td></tr>
+<tr><td>account</td><td>LCP</td><td>#11</td><td>−3.0%</td><td>−3.0%</td><td>−9.2% … +3.6%</td></tr>
+<tr><td>account</td><td>LCP</td><td>#12</td><td>−2.8%</td><td>−5.7%</td><td>−12.8% … +2.1%</td></tr>
+<tr><td>account</td><td>CLS</td><td>#10</td><td>0.000</td><td>0.000</td><td>0.000 … 0.000</td></tr>
+<tr><td>account</td><td>CLS</td><td>#11</td><td>0.000</td><td>0.000</td><td>0.000 … 0.000</td></tr>
+<tr><td>account</td><td>CLS</td><td>#12</td><td>0.000</td><td>0.000</td><td>0.000 … 0.000</td></tr>
+<tr><td>account</td><td>FCP</td><td>#10</td><td>0.0%</td><td>0.0%</td><td>−3.4% … +3.6%</td></tr>
+<tr><td>account</td><td>FCP</td><td>#11</td><td>−3.0%</td><td>−3.0%</td><td>−9.2% … +3.6%</td></tr>
+<tr><td>account</td><td>FCP</td><td>#12</td><td>−2.8%</td><td>−5.7%</td><td>−12.8% … +2.1%</td></tr>
+<tr><td>account</td><td>TTFB</td><td>#10</td><td>−2.4%</td><td>−2.4%</td><td>−5.5% … +0.8%</td></tr>
+<tr><td>account</td><td>TTFB</td><td>#11</td><td>+3.2%</td><td>+0.7%</td><td>−4.5% … +6.2%</td></tr>
+<tr><td>account</td><td>TTFB</td><td>#12</td><td>+1.9%</td><td>+2.6%</td><td>−4.2% … +9.9%</td></tr>
+<tr><td>account</td><td>Main-thread CPU</td><td>#10</td><td>−0.6%</td><td>−0.6%</td><td>−1.7% … +0.6%</td></tr>
+<tr><td>account</td><td>Main-thread CPU</td><td>#11</td><td>+0.1%</td><td>−0.5%</td><td>−2.2% … +1.2%</td></tr>
+<tr><td>account</td><td>Main-thread CPU</td><td>#12</td><td>+0.1%</td><td>−0.4%</td><td>−2.3% … +1.5%</td></tr>
+<tr><td>account</td><td>Server CPU</td><td>#10</td><td>+2.4%</td><td>+2.4%</td><td>−6.5% … +12.1%</td></tr>
+<tr><td>account</td><td>Server CPU</td><td>#11</td><td>+3.2%</td><td>+5.7%</td><td>−4.2% … +16.5%</td></tr>
+<tr><td>account</td><td>Server CPU</td><td>#12</td><td>−0.7%</td><td>+5.0%</td><td>−5.0% … +16.0%</td></tr>
+<tr><td>browse</td><td>LCP</td><td>#10</td><td>−2.5%</td><td>−2.5%</td><td>−7.6% … +2.8%</td></tr>
+<tr><td>browse</td><td>LCP</td><td>#11</td><td>−5.5%</td><td>−7.9%</td><td>−16.5% … +1.6%</td></tr>
+<tr><td>browse</td><td>LCP</td><td>#12</td><td>+10.4%</td><td>+1.7%</td><td>−8.3% … +12.8%</td></tr>
+<tr><td>browse</td><td>CLS</td><td>#10</td><td>0.000</td><td>0.000</td><td>0.000 … 0.000</td></tr>
+<tr><td>browse</td><td>CLS</td><td>#11</td><td>0.000</td><td>0.000</td><td>0.000 … 0.000</td></tr>
+<tr><td>browse</td><td>CLS</td><td>#12</td><td>0.000</td><td>0.000</td><td>0.000 … 0.000</td></tr>
+<tr><td>browse</td><td>FCP</td><td>#10</td><td>−1.4%</td><td>−1.4%</td><td>−10.4% … +8.6%</td></tr>
+<tr><td>browse</td><td>FCP</td><td>#11</td><td>−10.3%</td><td>−11.5%</td><td>−23.7% … +2.7%</td></tr>
+<tr><td>browse</td><td>FCP</td><td>#12</td><td>+7.8%</td><td>−4.6%</td><td>−18.4% … +11.5%</td></tr>
+<tr><td>browse</td><td>Server CPU</td><td>#10</td><td>+1.5%</td><td>+1.5%</td><td>−2.1% … +5.2%</td></tr>
+<tr><td>browse</td><td>Server CPU</td><td>#11</td><td>−0.7%</td><td>+0.8%</td><td>−9.2% … +11.9%</td></tr>
+<tr><td>browse</td><td>Server CPU</td><td>#12</td><td>+1.2%</td><td>+2.0%</td><td>−8.5% … +13.7%</td></tr>
+<tr><td>checkout</td><td>CLS</td><td>#10</td><td>0.000</td><td>0.000</td><td>0.000 … 0.000</td></tr>
+<tr><td>checkout</td><td>CLS</td><td>#11</td><td>0.000</td><td>0.000</td><td>0.000 … 0.000</td></tr>
+<tr><td>checkout</td><td>CLS</td><td>#12</td><td>0.000</td><td>0.000</td><td>0.000 … 0.000</td></tr>
+<tr><td>checkout</td><td>Main-thread CPU</td><td>#10</td><td>−0.4%</td><td>−0.4%</td><td>−1.8% … +1.0%</td></tr>
+<tr><td>checkout</td><td>Main-thread CPU</td><td>#11</td><td>+0.6%</td><td>+0.2%</td><td>−1.4% … +1.8%</td></tr>
+<tr><td>checkout</td><td>Main-thread CPU</td><td>#12</td><td>+0.3%</td><td>+0.5%</td><td>−1.2% … +2.2%</td></tr>
+<tr><td>login</td><td>LCP</td><td>#10</td><td>0.0%</td><td>0.0%</td><td>−3.9% … +4.1%</td></tr>
+<tr><td>login</td><td>LCP</td><td>#11</td><td>0.0%</td><td>0.0%</td><td>−4.5% … +4.7%</td></tr>
+<tr><td>login</td><td>LCP</td><td>#12</td><td>−3.6%</td><td>−3.6%</td><td>−9.2% … +2.3%</td></tr>
+<tr><td>login</td><td>CLS</td><td>#10</td><td>0.000</td><td>0.000</td><td>0.000 … 0.000</td></tr>
+<tr><td>login</td><td>CLS</td><td>#11</td><td>0.000</td><td>0.000</td><td>0.000 … 0.000</td></tr>
+<tr><td>login</td><td>CLS</td><td>#12</td><td>0.000</td><td>0.000</td><td>0.000 … 0.000</td></tr>
+<tr><td>login</td><td>FCP</td><td>#10</td><td>0.0%</td><td>0.0%</td><td>−3.9% … +4.1%</td></tr>
+<tr><td>login</td><td>FCP</td><td>#11</td><td>0.0%</td><td>0.0%</td><td>−4.5% … +4.7%</td></tr>
+<tr><td>login</td><td>FCP</td><td>#12</td><td>−3.6%</td><td>−3.6%</td><td>−9.2% … +2.3%</td></tr>
+<tr><td>login</td><td>TTFB</td><td>#10</td><td>−0.9%</td><td>−0.9%</td><td>−8.0% … +6.7%</td></tr>
+<tr><td>login</td><td>TTFB</td><td>#11</td><td>+1.1%</td><td>+0.2%</td><td>−10.0% … +11.5%</td></tr>
+<tr><td>login</td><td>TTFB</td><td>#12</td><td>−0.6%</td><td>−0.4%</td><td>−11.6% … +12.2%</td></tr>
+<tr><td>login</td><td>Main-thread CPU</td><td>#10</td><td>−0.4%</td><td>−0.4%</td><td>−2.0% … +1.1%</td></tr>
+<tr><td>login</td><td>Main-thread CPU</td><td>#11</td><td>+0.3%</td><td>−0.1%</td><td>−1.8% … +1.6%</td></tr>
+<tr><td>login</td><td>Main-thread CPU</td><td>#12</td><td>−0.5%</td><td>−0.6%</td><td>−2.4% … +1.3%</td></tr>
+<tr><td>login</td><td>Server CPU</td><td>#10</td><td>+1.5%</td><td>+1.5%</td><td>−2.9% … +6.0%</td></tr>
+<tr><td>login</td><td>Server CPU</td><td>#11</td><td>+1.1%</td><td>+2.6%</td><td>−2.5% … +8.0%</td></tr>
+<tr><td>login</td><td>Server CPU</td><td>#12</td><td>+0.3%</td><td>+2.8%</td><td>−2.6% … +8.6%</td></tr></tbody></table></div></details>
+</main>
+</body>
+</html>
