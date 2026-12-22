@@ -1,4 +1,21 @@
 {
  "schema": 1,
- "entries": []
+ "entries": [
+  {
+   "run": 50966296105,
+   "pr": 3,
+   "title": "Try the N+1 queries",
+   "sha": "e166351c997b6c88290a28b4b4e5bed6170835e9",
+   "date": "2026-12-22T04:01:45.652Z",
+   "outcome": "regression",
+   "regressions": 2,
+   "warnings": 4,
+   "problems": [
+    "N+1 queries in \"browse · open shop\": select avg(\"rating\"), count(*) from \"reviews\" where \"reviews\".\"product_id\" = ? (0× → 24× · 21 ms)",
+    "N+1 queries in \"browse · open category\": select avg(\"rating\"), count(*) from \"reviews\" where \"reviews\".\"product_id\" = ? (0× → 6× · 5 ms)",
+    "FCP got slower in \"browse\": +17 ms (+20%)",
+    "and 3 more"
+   ]
+  }
+ ]
 }

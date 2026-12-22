@@ -42,7 +42,11 @@ figcaption strong { color: var(--fg); }
 <h1>pairrun results</h1>
 <p class="legend"><a href="https://github.com/abhinav077/pairrun-playground">abhinav077/pairrun-playground</a> · each pull request against the commit it branched from</p>
 <h2>Pull requests</h2>
-<p>No results yet.</p>
+<div class="wide"><table><thead><tr><th>Pull request</th><th>Result</th><th>What it found</th><th>Report</th></tr></thead>
+<tbody><tr><td><a href="https://github.com/abhinav077/pairrun-playground/pull/3">#3</a> Try the N+1 queries</td>
+<td class="verdict">⛔ Regression</td>
+<td><ul><li>N+1 queries in "browse · open shop": select avg("rating"), count(*) from "reviews" where "reviews"."product_id" = ? (0× → 24× · 21 ms)</li><li>N+1 queries in "browse · open category": select avg("rating"), count(*) from "reviews" where "reviews"."product_id" = ? (0× → 6× · 5 ms)</li><li>FCP got slower in "browse": +17 ms (+20%)</li><li>and 3 more</li></ul></td>
+<td class="verdict"><a href="runs/50966296105/">22 Dec 2026</a><br><code>e166351</code></td></tr></tbody></table></div>
 <h2>Main branch</h2>
 
 <p class="legend">Each merged pull request's change, added up. The band is the 95% interval: where it ends above zero (📈, first), the flow got slower for real, even if no single pull request was big enough to block.</p>
