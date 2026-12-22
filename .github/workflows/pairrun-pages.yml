@@ -1,0 +1,23 @@
+# After each measure run: adds the result to gh-pages and rebuilds the results page.
+# Runs from main, never runs the PR's code.
+name: pairrun results page
+on:
+  workflow_run:
+    workflows: [pairrun measure]
+    types: [completed]
+  # Rebuilds the page without a new run, for example after a merge.
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: read
+  pull-requests: read
+  issues: read
+jobs:
+  pages:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: abhinav077/pairrun/report@m31-results-page
+        with:
+          step: pages
+          pairrun-version: source
