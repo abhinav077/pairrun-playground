@@ -2,6 +2,22 @@
  "schema": 1,
  "entries": [
   {
+   "run": 50966291221,
+   "pr": 2,
+   "title": "Try the slow image",
+   "sha": "01b38d25a31f3c302dda20032a9be16ad220c0ad",
+   "date": "2026-12-22T04:01:52.957Z",
+   "outcome": "regression",
+   "regressions": 2,
+   "warnings": 8,
+   "problems": [
+    "LCP regression in \"browse\": +291 ms (+260%)",
+    "LCP regression in \"checkout\": +246 ms (+256%)",
+    "Main-thread CPU got slower in \"browse\": +19 ms (+9%)",
+    "and 7 more"
+   ]
+  },
+  {
    "run": 50966296105,
    "pr": 3,
    "title": "Try the N+1 queries",
