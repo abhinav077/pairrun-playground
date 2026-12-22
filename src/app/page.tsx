@@ -27,7 +27,7 @@ export default async function HomePage() {
           <p>Kitchen, outdoor, desk and home goods, made to last for years.</p>
         </div>
       </section>
-      <h2 className="section-title">All products</h2>
+      <h2 className="section-title">Everything in the shop</h2>
       <ProductGrid products={products} />
     </>
   );
