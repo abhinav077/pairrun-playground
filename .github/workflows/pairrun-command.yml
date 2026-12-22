@@ -1,0 +1,23 @@
+# Answers /pairrun commands in PR comments, for people with write access.
+name: pairrun command
+on:
+  issue_comment:
+    types: [created]
+permissions:
+  pull-requests: write
+  issues: write
+  statuses: write
+  actions: write
+  contents: read
+concurrency:
+  group: pairrun-command-${{ github.event.issue.number }}
+jobs:
+  command:
+    if: github.event.issue.pull_request && contains(github.event.comment.body, '/pairrun') && github.event.comment.user.type != 'Bot'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # TEMPORARY, until pairrun 1.4.0 is out: pairrun's current code instead of @v1.
+      - uses: abhinav077/pairrun/report@0907c262cbd80d089feec315c797dff09c20cbed
+        with:
+          pairrun-version: source
