@@ -14,10 +14,4 @@ permissions:
   issues: read
 jobs:
   pages:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: abhinav077/pairrun/report@main
-        with:
-          step: pages
-          pairrun-version: source
+    uses: abhinav077/pairrun/.github/workflows/pages.yml@v1

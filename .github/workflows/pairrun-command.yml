@@ -1,4 +1,6 @@
-# Answers /pairrun commands in PR comments, for people with write access.
+# .github/workflows/pairrun-command.yml
+# Answers /pairrun commands in PR comments (dismiss, run full, bisect, help), for
+# people with write access. Runs from your default branch and never runs the PR's code.
 name: pairrun command
 on:
   issue_comment:
@@ -14,10 +16,4 @@ concurrency:
 jobs:
   command:
     if: github.event.issue.pull_request && contains(github.event.comment.body, '/pairrun') && github.event.comment.user.type != 'Bot'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      # TEMPORARY, until pairrun 1.4.0 is out: pairrun's current code instead of @v1.
-      - uses: abhinav077/pairrun/report@0907c262cbd80d089feec315c797dff09c20cbed
-        with:
-          pairrun-version: source
+    uses: abhinav077/pairrun/.github/workflows/command.yml@v1

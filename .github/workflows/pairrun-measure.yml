@@ -20,34 +20,9 @@ permissions:
 concurrency:
   group: pairrun-${{ github.event.pull_request.number || github.run_id }}
   cancel-in-progress: true
-# TEMPORARY, until pairrun 1.4.0 is out: runs pairrun's current code instead of @v1,
-# with the steps its reusable workflow has.
 jobs:
   measure:
-    runs-on: ubuntu-latest
-    timeout-minutes: 45
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
-          persist-credentials: false
-      - name: 'pairrun: PR labels'
-        id: labels
-        if: github.event_name == 'pull_request'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          REPO: ${{ github.repository }}
-          PR: ${{ github.event.pull_request.number }}
-        run: |
-          labels=$(gh api "repos/$REPO/issues/$PR/labels?per_page=100" --jq '.[].name' 2> /dev/null || true)
-          if grep -qxF 'pairrun: full' <<< "$labels"; then echo "full=true" >> "$GITHUB_OUTPUT"; fi
-          if grep -qxF 'pairrun: bisect' <<< "$labels"; then echo "bisect=true" >> "$GITHUB_OUTPUT"; fi
-      - uses: abhinav077/pairrun@0907c262cbd80d089feec315c797dff09c20cbed
-        with:
-          pairrun-version: source
-          mode: ${{ steps.labels.outputs.full == 'true' && 'full' || (inputs.mode == 'aa' && 'full' || inputs.mode) }}
-          base: ${{ inputs.mode == 'aa' && github.sha || '' }}
-          pr: ${{ inputs.mode == 'aa' && github.sha || '' }}
-          job-timeout-minutes: 45
-          all-flows: ${{ steps.labels.outputs.full == 'true' }}
-          bisect: ${{ steps.labels.outputs.bisect == 'true' }}
+    uses: abhinav077/pairrun/.github/workflows/measure.yml@v1
+    with:
+      mode: ${{ inputs.mode }}
+    secrets: inherit

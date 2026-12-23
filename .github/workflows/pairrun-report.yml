@@ -14,10 +14,4 @@ concurrency:
   group: pairrun-report-${{ github.event.workflow_run.head_repository.full_name }}-${{ github.event.workflow_run.head_branch }}
 jobs:
   report:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      # TEMPORARY, until pairrun 1.4.0 is out: pairrun's current code instead of @v1.
-      - uses: abhinav077/pairrun/report@0907c262cbd80d089feec315c797dff09c20cbed
-        with:
-          pairrun-version: source
+    uses: abhinav077/pairrun/.github/workflows/report.yml@v1
