@@ -15,8 +15,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { fetch-depth: 0, persist-credentials: false }
-      - uses: abhinav077/pairrun@0907c262cbd80d089feec315c797dff09c20cbed
+      - uses: abhinav077/pairrun@v1
         with:
-          pairrun-version: source
           fail-on-regression: true
           secrets: ${{ toJSON(secrets) }}
