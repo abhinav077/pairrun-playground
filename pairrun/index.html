@@ -43,7 +43,11 @@ figcaption strong { color: var(--fg); }
 <p class="legend"><a href="https://github.com/abhinav077/pairrun-playground">abhinav077/pairrun-playground</a> · each pull request against the commit it branched from</p>
 <h2>Pull requests</h2>
 <div class="wide"><table><thead><tr><th>Pull request</th><th>Result</th><th>What it found</th><th>Report</th></tr></thead>
-<tbody><tr><td><a href="https://github.com/abhinav077/pairrun-playground/pull/19">#19</a> Try finding the slow commit</td>
+<tbody><tr><td><a href="https://github.com/abhinav077/pairrun-playground/pull/21">#21</a> Try pairrun 1.4.1</td>
+<td class="verdict">⛔ Regression</td>
+<td><ul><li>N+1 queries in "browse · open shop": select avg("rating"), count(*) from "reviews" where "reviews"."product_id" = ? (0× → 24× · 17 ms)</li><li>N+1 queries in "browse · open category": select avg("rating"), count(*) from "reviews" where "reviews"."product_id" = ? (0× → 6× · 4 ms)</li><li>FCP got slower in "browse": +12 ms (+16%)</li><li>and 3 more</li></ul></td>
+<td class="verdict"><a href="runs/51339546699/">23 Dec 2026</a><br><code>a0b700c</code></td></tr>
+<tr><td><a href="https://github.com/abhinav077/pairrun-playground/pull/19">#19</a> Try finding the slow commit</td>
 <td class="verdict">⛔ Regression</td>
 <td><ul><li>LCP regression in "browse": +313 ms (+412%)</li><li>LCP regression in "checkout": +252 ms (+332%)</li><li>Main-thread CPU got slower in "browse": +13 ms (+9%)</li><li>and 8 more</li></ul></td>
 <td class="verdict"><a href="runs/51310017763/">23 Dec 2026</a><br><code>f92c30c</code></td></tr>
