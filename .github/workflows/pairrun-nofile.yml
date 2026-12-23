@@ -1,0 +1,21 @@
+# Demo (pairrun M26): pairrun's Action in a repository with no pairrun.yml.
+name: pairrun without a file
+on: pull_request
+permissions:
+  contents: read
+  pull-requests: write
+  statuses: write
+concurrency:
+  group: pairrun-nofile-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with: { fetch-depth: 0, persist-credentials: false }
+      - uses: abhinav077/pairrun@v1
+        with:
+          fail-on-regression: true
+          secrets: ${{ toJSON(secrets) }}
