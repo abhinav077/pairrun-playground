@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pairrun · PR #22 at 7dfe704</title>
+<style>
+:root { color-scheme: light dark; --fg: #1f2328; --muted: #656d76; --line: #d0d7de; --bg: #fff; --link: #0969da; --accent: #2a6fdb; }
+@media (prefers-color-scheme: dark) { :root { --fg: #e6edf3; --muted: #8d96a0; --line: #30363d; --bg: #0d1117; --link: #4493f8; --accent: #4a8bf0; } }
+body { margin: 0; background: var(--bg); color: var(--fg); font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 24px; }
+h1 { font-size: 20px; margin: 40px 0 8px; border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+h2 { font-size: 16px; margin: 24px 0 8px; }
+table { border-collapse: collapse; margin: 8px 0; }
+th, td { border: 1px solid var(--line); padding: 4px 10px; text-align: left; }
+code { font-size: 13px; }
+details { margin: 8px 0; }
+.legend { color: var(--muted); }
+.legend .base { color: #2a6fdb; } .legend .pr { color: #e0781f; }
+.charts { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+svg { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 6px; font-size: 10px; fill: var(--muted); }
+svg .title { font-size: 12px; font-weight: 600; fill: var(--fg); }
+.shots { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; }
+figure { margin: 0; } img { width: 100%; border: 1px solid var(--line); border-radius: 6px; }
+figcaption { color: var(--muted); font-size: 13px; }
+</style>
+</head>
+<body>
+<main>
+<article class="comment"><p><a href="../../">← All results</a> · <a href="https://github.com/abhinav077/pairrun-playground/pull/22">PR #22</a> at <code>7dfe704</code> · <a href="https://github.com/abhinav077/pairrun-playground/actions/runs/51541575413">the measure run</a>, with the full report</p>
+<h2>pairrun · ⛔ 2 regressions · ⚠️ 4 warnings · ❔ 2 inconclusive · ✅ 30 passed</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Flow · step</th>
+<th>Metric</th>
+<th>Base</th>
+<th>PR</th>
+<th>Change</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>⛔</td>
+<td>browse · open shop</td>
+<td>Database</td>
+<td>0×</td>
+<td>24× · 21 ms</td>
+<td><code>select avg(&quot;rating&quot;), count(*) from &quot;reviews&quot; where &quot;reviews&quot;.&quot;product_id&quot; = ?</code> · during <code>GET /</code></td>
+<td>N+1 queries</td>
+</tr>
+<tr>
+<td>⛔</td>
+<td>browse · open category</td>
+<td>Database</td>
+<td>0×</td>
+<td>6× · 5 ms</td>
+<td><code>select avg(&quot;rating&quot;), count(*) from &quot;reviews&quot; where &quot;reviews&quot;.&quot;product_id&quot; = ?</code> · during <code>GET /category/outdoors?_rsc</code></td>
+<td>N+1 queries</td>
+</tr>
+<tr>
+<td>⚠️</td>
+<td>browse</td>
+<td>FCP</td>
+<td>84 ms</td>
+<td>96 ms</td>
+<td>+16% (+13 ms) (+7% … +23%)</td>
+<td>Slower</td>
+</tr>
+<tr>
+<td>⚠️</td>
+<td>browse</td>
+<td>TTFB</td>
+<td>25 ms</td>
+<td>42 ms</td>
+<td>+69% (+17 ms) (+58% … +78%)</td>
+<td>Slower</td>
+</tr>
+<tr>
+<td>⚠️</td>
+<td>browse · open product</td>
+<td>Database</td>
+<td>5× · 7 ms</td>
+<td>8× · 11 ms</td>
+<td>+3 queries · during <code>GET /products/wool-camp-blanket?_rsc</code></td>
+<td>More queries</td>
+</tr>
+<tr>
+<td>⚠️</td>
+<td>checkout · open product</td>
+<td>Database</td>
+<td>6× · 17 ms</td>
+<td>9× · 19 ms</td>
+<td>+3 queries · during <code>GET /products/enamel-coffee-pot</code></td>
+<td>More queries</td>
+</tr>
+<tr>
+<td>❔</td>
+<td>browse</td>
+<td>LCP</td>
+<td>86 ms</td>
+<td>106 ms</td>
+<td>+18% (+16 ms) (+10% … +26%)</td>
+<td>Inconclusive</td>
+</tr>
+<tr>
+<td>❔</td>
+<td>checkout</td>
+<td>TTFB</td>
+<td>26 ms</td>
+<td>27 ms</td>
+<td>+4% (+1 ms) (−1% … +11%)</td>
+<td>Inconclusive</td>
+</tr>
+</tbody></table>
+<p>📍 <strong>browse · open shop</strong> · N+1 queries <code>select avg(&quot;rating&quot;), count(*) from &quot;reviews&quot; where &quot;reviews&quot;.&quot;product_id&quot; = ?</code> → <code>src/lib/catalog.ts:125</code> <em>(called from your diff)</em>
+📍 <strong>browse · open category</strong> · N+1 queries <code>select avg(&quot;rating&quot;), count(*) from &quot;reviews&quot; where &quot;reviews&quot;.&quot;product_id&quot; = ?</code> → <code>src/lib/catalog.ts:125</code> <em>(called from your diff)</em>
+📍 <strong>browse · open product</strong> · More queries → <code>src/lib/catalog.ts:125</code> <em>(called from your diff)</em>
+📍 <strong>checkout · open product</strong> · More queries → <code>src/lib/catalog.ts:125</code> <em>(called from your diff)</em></p>
+<p>🔗 <strong>browse · open shop:</strong> FCP +13 ms; this step&#39;s database queries took 18 ms longer (24 more queries).</p>
+<p>ℹ️ FCP in &quot;checkout&quot; fell with run order on PR only (τ −0.76), not on base: likely PR&#39;s own behaviour, such as something that grows with each run.</p>
+<p>ℹ️ TTFB in &quot;checkout&quot; fell with run order on PR only (τ −0.68), not on base: likely PR&#39;s own behaviour, such as something that grows with each run.</p>
+<p>ℹ️ The smallest change that could be caught comes from this repo&#39;s calibration (<code>noise</code> in pairrun.yml) for every timing result.</p>
+<details><summary>30 passed · smallest change this run could catch</summary><table>
+<thead>
+<tr>
+<th></th>
+<th>Flow · step</th>
+<th>Metric</th>
+<th>Change</th>
+<th>Could catch</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>✅</td>
+<td>browse</td>
+<td>CLS</td>
+<td>±0.000 (±0.000 … ±0.000)</td>
+<td>0.020</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>browse</td>
+<td>Main-thread CPU</td>
+<td>+2% (+3 ms) (−1% … +4%)</td>
+<td>5.0%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>browse</td>
+<td>Server CPU</td>
+<td>+6% (+14 ms) (−5% … +11%)</td>
+<td>24.3%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>browse</td>
+<td>Requests in all</td>
+<td>41, unchanged (every run)</td>
+<td>any change in every run</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>browse</td>
+<td>Queries in all</td>
+<td>12 → 43 (see the table above)</td>
+<td>+5 queries or +20% in a step, in every run</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>checkout</td>
+<td>LCP</td>
+<td>−2% (−2 ms) (−5% … +1%)</td>
+<td>8.7%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>checkout</td>
+<td>CLS</td>
+<td>±0.000 (±0.000 … ±0.000)</td>
+<td>0.020</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>checkout</td>
+<td>FCP</td>
+<td>+4% (+3 ms) (−3% … +8%)</td>
+<td>10.0%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>checkout</td>
+<td>Main-thread CPU</td>
+<td>±0% (±0 ms) (−1% … +2%)</td>
+<td>5.0%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>checkout</td>
+<td>Server CPU</td>
+<td>+2% (+3 ms) (±0% … +7%)</td>
+<td>17.8%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>checkout</td>
+<td>Requests in all</td>
+<td>23, unchanged (every run)</td>
+<td>any change in every run</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>checkout</td>
+<td>Queries in all</td>
+<td>18 → 21 (see the table above)</td>
+<td>+5 queries or +20% in a step, in every run</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>login</td>
+<td>LCP</td>
+<td>±0% (±0 ms) (−4% … +7%)</td>
+<td>8.2%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>login</td>
+<td>CLS</td>
+<td>±0.000 (±0.000 … ±0.000)</td>
+<td>0.020</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>login</td>
+<td>FCP</td>
+<td>±0% (±0 ms) (−4% … +7%)</td>
+<td>10.0%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>login</td>
+<td>TTFB</td>
+<td>+3% (±0 ms) (−3% … +9%)</td>
+<td>10.3%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>login</td>
+<td>Main-thread CPU</td>
+<td>−1% (−1 ms) (−2% … +1%)</td>
+<td>5.0%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>login</td>
+<td>Server CPU</td>
+<td>+1% (+1 ms) (−2% … +4%)</td>
+<td>18.4%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>login</td>
+<td>Requests in all</td>
+<td>14, unchanged (every run)</td>
+<td>any change in every run</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>login</td>
+<td>Queries in all</td>
+<td>9, unchanged (every run)</td>
+<td>+5 queries or +20% in a step, in every run</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>account</td>
+<td>LCP</td>
+<td>±0% (±0 ms) (−6% … +4%)</td>
+<td>9.7%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>account</td>
+<td>CLS</td>
+<td>±0.000 (±0.000 … ±0.000)</td>
+<td>0.020</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>account</td>
+<td>FCP</td>
+<td>±0% (±0 ms) (−6% … +4%)</td>
+<td>10.0%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>account</td>
+<td>TTFB</td>
+<td>−2% (±0 ms) (−7% … +4%)</td>
+<td>10.0%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>account</td>
+<td>Main-thread CPU</td>
+<td>+1% (+1 ms) (−2% … +2%)</td>
+<td>5.0%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>account</td>
+<td>Server CPU</td>
+<td>+4% (+2 ms) (−1% … +8%)</td>
+<td>33.3%</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>account</td>
+<td>Requests in all</td>
+<td>12, unchanged (every run)</td>
+<td>any change in every run</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>account</td>
+<td>Queries in all</td>
+<td>6, unchanged (every run)</td>
+<td>+5 queries or +20% in a step, in every run</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>browse</td>
+<td>Memory growth</td>
+<td>±0.0 MB/loop (±0.0 … ±0.0); base +0.1 MB/loop, PR +0.1 MB/loop</td>
+<td>0.5 MB/loop</td>
+</tr>
+<tr>
+<td>✅</td>
+<td>browse</td>
+<td>Server memory growth</td>
+<td>±0.0 MB/loop (±0.0 … ±0.0); base ±0.0 MB/loop, PR ±0.0 MB/loop</td>
+<td>0.5 MB/loop</td>
+</tr>
+</tbody></table>
+</details><details><summary>Screenshots of the slower flows</summary><p>In the results folder, next to result.json:</p>
+<ul>
+<li>browse · open shop: base <code>diagnostics/browse-base-168.step-1.png</code>, PR <code>diagnostics/browse-pr-169.step-1.png</code></li>
+<li>browse · open category: base <code>diagnostics/browse-base-168.step-2.png</code>, PR <code>diagnostics/browse-pr-169.step-2.png</code></li>
+<li>browse · open product: base <code>diagnostics/browse-base-168.step-3.png</code>, PR <code>diagnostics/browse-pr-169.step-3.png</code></li>
+</ul>
+</details><details><summary>How this was measured</summary><p>20 pairs (checked at 20: a blocking regression found, so more pairs could only add detail), alternating (base, PR, PR, base…) on one machine (GitHub-hosted, 4 vCPUs, INTEL(R) XEON(R) PLATINUM 8573C), one warm-up per side thrown away, fresh browser context every run. Browser: chromium 161.0.8219.4.
+All flows ran: <code>src/lib/catalog.ts:9</code> runs when the module loads, or ran in no flow, so any flow could be affected.
+Base: <code>origin/main</code> at merge base <code>2d7992b</code>; PR: <code>7dfe7041f8b811270a9d8047717f6a05f9dfe2f9</code> at <code>7dfe704</code>. Started with plain commands; the side not being measured was paused. Before each run the database was reset from its seeded copy (median 184 ms).
+Paired Wilcoxon + Hodges-Lehmann with a bootstrap interval; Holm-corrected for LCP and CLS, Benjamini-Hochberg for the rest.
+Requests and errors are exact counts per flow step (each step waits until the network is quiet). A finding is reported only if it shows in every PR run and in no base run; a new error, in at least half of the PR runs and no base run.
+Memory: &quot;browse&quot; looped 6 times in one page (back to its start page through the app&#39;s own links), 5 runs per side; after each loop, garbage collection, then the JS heap. Growth per loop is the slope over loops 2–6; it warns when the PR grows more than base, significantly and by at least 0.5 MB per loop, and never blocks.
+Server memory: after each of those loops the app&#39;s Node processes also collected garbage and reported their heap, compared the same way.
+The diagnostic runs also recorded CPU profiles (a sample every 250 µs, browser and Node server). A function counts as slower when both PR runs spent more time in it than both base runs, by at least 5 ms and 20%; it explains a CPU result but never decides one. Those runs record coverage too, which keeps V8 from optimizing, so a function&#39;s times there are larger than in the timed runs: compare base&#39;s with the PR&#39;s.
+Database queries are counted per flow step from Postgres&#39;s statement log; a query&#39;s shape is its text with the values stripped. The time after a count (<code>24× · 14 ms</code>) is how long those queries kept the page waiting: each query&#39;s own time plus the wait until the next one, up to 10 ms.
+A query is slower when its time per execution is at least 50% longer over the pairs (the interval&#39;s lower end) and costs at least 2 ms more per run; that warns, and blocks when Postgres&#39;s plan for it has a new full scan.
+Blocking: a regression (⛔) fails the <code>pairrun</code> check.
+Took 11 min 50 s · raw samples: <code>result.json in the pairrun-results artifact</code> · <a href="https://github.com/abhinav077/pairrun-playground/actions/runs/51541575413">summary and raw files</a> · Re-run from the Actions tab</p>
+</details></article>
+
+
+</main>
+</body>
+</html>
